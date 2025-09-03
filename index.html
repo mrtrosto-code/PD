@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>PDDrive — импорт авто из Китая и Кореи под ключ</title>
+  <meta name="description" content="PDDrive: безопасный подбор и доставка автомобилей из Китая и Кореи под ключ. Аккредитив, проверка, выкуп, логистика и растаможка.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0A3D91">
+
+  <style>
+  :root{ --black:#000; --silver:#C0C0C0; --blue:#0A3D91; --gold:#C9A146; --white:#fff;
+         --text:#111; --muted:#6b7280; --bg:#ffffff; }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{font-family:'Roboto',system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.5}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  .section{padding:64px 0} h1,h2,h3{margin:0 0 16px}
+  h1{font-size:clamp(28px,3.2vw,44px);line-height:1.15}
+  h2{font-size:clamp(22px,2.4vw,32px)} h3{font-size:clamp(18px,2vw,24px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;border:2px solid transparent;font-weight:600;cursor:pointer;transition:.2s;}
+  .btn--primary{background:var(--blue);color:#fff;border-color:var(--blue)} .btn--primary:hover{filter:brightness(.95)}
+  .btn--ghost{background:transparent;color:var(--blue);border-color:var(--blue)} .btn--ghost:hover{background:rgba(10,61,145,.08)}
+  .link{background:none;border:none;color:var(--blue);cursor:pointer;font-weight:600}
+
+  .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);border-bottom:1px solid #e5e7eb;backdrop-filter:saturate(150%) blur(6px);}
+  .header__inner{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;color:var(--black);text-decoration:none}
+  .nav__toggle{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer}
+  .nav__bar{width:22px;height:2px;background:var(--black);display:block}
+  .nav__list{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+  .nav__list a{color:var(--black);text-decoration:none} .nav__list a:hover{color:var(--blue)}
+  .header__cta{display:flex;align-items:center;gap:16px}
+  .header__contact{color:var(--black);text-decoration:none}
+
+  .hero{position:relative;min-height:72vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+  .hero__inner{position:relative;z-index:2}
+  .hero__subtitle{margin:8px 0 20px;color:#e5e7eb}
+  .hero__bg{position:absolute;inset:0;background:
+      linear-gradient(120deg, rgba(0,0,0,.55), rgba(0,0,0,.15)),
+      url('https://images.unsplash.com/photo-1549921296-3ecf9f2b8695?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;}
+
+  .grid{display:grid;gap:20px}
+  .benefits__grid{grid-template-columns:repeat(4,1fr)}
+  .card{padding:20px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .icon{font-size:28px;margin-bottom:8px}
+
+  .services__grid{grid-template-columns:repeat(4,1fr)} .service{padding:24px;border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+  .portfolio__grid{grid-template-columns:repeat(3,1fr)} .work{margin:0}
+  .work img{width:100%;height:auto;border-radius:12px;display:block} .work figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+
+  .testimonials{background:linear-gradient(180deg,#f8fafc,#fff)} .testimonials__list{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
+  .testimonial{margin:0;padding:20px;border-left:4px solid var(--gold);background:#fff;border-radius:12px;border:1px solid #eee}
+  .testimonial cite{display:block;margin-top:8px;color:var(--muted)}
+
+  .team__grid{grid-template-columns:repeat(4,1fr)}
+  .member{padding:16px;text-align:center;border:1px solid #eee;border-radius:12px;background:#fff}
+  .member img{width:100%;height:auto;border-radius:10px;margin-bottom:8px} .member p{color:var(--muted);margin:4px 0 0}
+
+  .cta{background:linear-gradient(90deg, #0A3D91 0%, #072a64 100%);color:#fff}
+  .cta__inner{display:grid;gap:24px;grid-template-columns:1.15fr .85fr;align-items:start}
+  .cta .btn--ghost{color:#fff;border-color:#fff}
+  .form{display:grid;gap:12px;grid-template-columns:1fr 1fr;background:#fff;color:#111;padding:20px;border-radius:12px}
+  .form label{display:grid;gap:6px}
+  .form input,.form textarea{width:100%;border:1px solid #e5e7eb;border-radius:8px;padding:10px;font:inherit}
+  .form .full{grid-column:1/-1} .form__note{grid-column:1/-1;color:#6b7280;font-size:12px}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal[aria-hidden="false"]{display:flex}
+  .modal__dialog{background:#fff;border-radius:12px;max-width:420px;width:100%;padding:20px;position:relative}
+  .modal__close{position:absolute;right:12px;top:8px;border:none;background:none;font-size:22px;cursor:pointer}
+
+  .footer{background:#0b1220;color:#cbd5e1}
+  .footer__inner{display:grid;gap:20px;grid-template-columns:repeat(3,1fr);padding:32px 0}
+  .footer a{color:#e2e8f0;text-decoration:none} .footer a:hover{color:#fff}
+  .socials{display:flex;gap:10px;font-size:20px}
+  .copy{margin:12px 0 6px;color:#94a3b8} .policy{font-size:14px;color:#94a3b8}
+
+  @media (max-width:1024px){
+    .benefits__grid,.services__grid{grid-template-columns:repeat(2,1fr)}
+    .portfolio__grid{grid-template-columns:repeat(2,1fr)}
+    .team__grid{grid-template-columns:repeat(2,1fr)} .cta__inner{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav__toggle{display:flex}
+    .nav__list{position:fixed;inset:64px 0 auto 0;background:#fff;display:none;flex-direction:column;padding:16px;border-top:1px solid #eee}
+    .nav__list.is-open{display:flex}
+  }
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  </style>
+</head>
+
+<body>
+<header class="header" role="banner">
+  <div class="container header__inner">
+    <a class="logo" href="#top">PDDrive</a>
+    <nav class="nav">
+      <button class="nav__toggle" aria-expanded="false" aria-controls="main-menu">
+        <span class="nav__bar"></span><span class="nav__bar"></span><span class="nav__bar"></span>
+      </button>
+      <ul id="main-menu" class="nav__list">
+        <li><a href="#hero">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#portfolio">Портфолио</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="header__cta">
+      <a class="header__contact" href="tel:+79990000000">+7 999 000-00-00</a>
+      <button class="btn btn--primary" data-open="#contact">Связаться</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section id="hero" class="hero">
+    <div class="container hero__inner">
+      <h1>Безопасно купить авто из Китая и Кореи — под ключ</h1>
+      <p class="hero__subtitle">Аккредитив • Проверка • Выкуп • Логистика • Растаможка</p>
+      <div>
+        <a class="btn btn--primary" href="#services">Узнать больше</a>
+        <button class="btn btn--ghost" data-open="#contact">Оставить заявку</button>
+      </div>
+    </div>
+    <div class="hero__bg"></div>
+  </section>
+
+  <section id="about" class="benefits section">
+    <div class="container">
+      <h2>Почему PDDrive</h2>
+      <div class="grid benefits__grid">
+        <article class="card"><div class="icon">💳</div><h3>Безопасные платежи</h3><p>Аккредитив через банк.</p></article>
+        <article class="card"><div class="icon">🛠️</div><h3>Глубокая проверка</h3><p>Техосмотр и юр. чистота.</p></article>
+        <article class="card"><div class="icon">🧭</div><h3>Под ключ</h3><p>Все этапы одним подрядчиком.</p></article>
+        <article class="card"><div class="icon">🛡️</div><h3>Гарантии</h3><p>Прозрачные условия и договор.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services section">
+    <div class="container">
+      <h2>Услуги</h2>
+      <div class="grid services__grid">
+        <article class="service"><h3>Подбор авто</h3><p>Индивидуально под ваш бюджет.</p></article>
+        <article class="service"><h3>Проверка и выкуп</h3><p>Юр. чистота, верификация продавца.</p></article>
+        <article class="service"><h3>Логистика</h3><p>Страховка, таможня, доставка.</p></article>
+        <article class="service"><h3>Выдача</h3><p>Русификация, сервис, страховка.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="portfolio section">
+    <div class="container">
+      <h2>Портфолио</h2>
+      <div class="grid portfolio__grid">
+        <figure class="work"><img src="https://picsum.photos/seed/pd1/600/400" alt=""><figcaption>BYD Tang</figcaption></figure>
+        <figure class="work"><img src="https://picsum.photos/seed/pd2/600/400" alt=""><figcaption>Geely Monjaro</figcaption></figure>
+        <figure class="work"><img src="https://picsum.photos/seed/pd3/600/400" alt=""><figcaption>Zeekr 001</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials section">
+    <div class="container">
+      <h2>Отзывы</h2>
+      <div class="testimonials__list">
+        <blockquote class="testimonial"><p>«Сделка через аккредитив — спокойно и прозрачно.»</p><cite>— Виктор</cite></blockquote>
+        <blockquote class="testimonial"><p>«Подобрали EV под мой бюджет.»</p><cite>— Анна</cite></blockquote>
+        <blockquote class="testimonial"><p>«Экономия почти 1 млн ₽.»</p><cite>— Игорь</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="team section">
+    <div class="container">
+      <h2>Команда</h2>
+      <div class="grid team__grid">
+        <article class="member"><img src="https://picsum.photos/seed/t1/300/300" alt=""><h3>Полина</h3><p>Руководитель</p></article>
+        <article class="member"><img src="https://picsum.photos/seed/t2/300/300" alt=""><h3>Константин</h3><p>Логистика</p></article>
+        <article class="member"><img src="https://picsum.photos/seed/t3/300/300" alt=""><h3>Екатерина</h3><p>Проверка</p></article>
+        <article class="member"><img src="https://picsum.photos/seed/t4/300/300" alt=""><h3>Андрей</h3><p>Юрист</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="cta section">
+    <div class="container cta__inner">
+      <div>
+        <h2>Готовы обсудить авто?</h2>
+        <p>Оставьте заявку — ответим в течение 15 минут.</p>
+        <button class="btn btn--primary" data-open="#contact">Отправить заявку</button>
+      </div>
+      <form class="form">
+        <label><span>Имя</span><input type="text" required></label>
+        <label><span>Email</span><input type="email" required></label>
+        <label class="full"><span>Сообщение</span><textarea rows="4"></textarea></label>
+        <button class="btn btn--primary">Отправить</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><h4>Контакты</h4><p>+7 999 000-00-00<br>info@pddrive.com</p></div>
+    <div><h4>Навигация</h4><a href="#hero">Главная</a> · <a href="#about">О нас</a></div>
+    <div><h4>Соцсети</h4><a href="#">📸 Instagram</a></div>
+  </div>
+</footer>
+
+<script>
+const toggle=document.querySelector('.nav__toggle');
+const list=document.querySelector('#main-menu');
+if(toggle&&list){toggle.addEventListener('click',()=>{const open=list.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});}
+document.querySelectorAll('form').forEach(f=>{f.addEventListener('submit',e=>{e.preventDefault();alert('Спасибо! Заявка отправлена.');f.reset();});});
+</script>
+</body>
+</html>
